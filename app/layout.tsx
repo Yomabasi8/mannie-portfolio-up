@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "./components/Navbar";
+import MediaFocus from "./components/MediaFocus";
 
 export const metadata: Metadata = {
   title: "Mannie's Portfolio",
@@ -13,10 +14,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased overflow-x-hidden">
-      <body className="min-h-full flex flex-col bg-[#F1F7FE] text-[#060606] overflow-x-hidden">
+    <html lang="en" className="h-full antialiased overflow-x-clip">
+      <body className="min-h-full flex flex-col bg-[#F1F7FE] text-[#060606] overflow-x-clip">
         <Navbar />
         <main className="flex-grow">{children}</main>
+        <MediaFocus />
       </body>
     </html>
   );
