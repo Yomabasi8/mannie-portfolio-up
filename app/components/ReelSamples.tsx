@@ -123,7 +123,7 @@ export default function ReelSamples({ index }: { index: number }) {
                     muted
                     loop
                     playsInline
-                    preload="metadata"
+                    preload="none"
                     onPause={() => setSoundOn((s) => (s === i ? null : s))}
                     className="absolute inset-0 w-full h-full object-cover"
                   />

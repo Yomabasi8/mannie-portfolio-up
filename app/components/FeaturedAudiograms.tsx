@@ -4,16 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import SectionHeading from "./SectionHeading";
 
-type Audiogram = { title: string; src: string; objectFit: "cover" | "contain" };
+type Audiogram = { title: string; src: string; poster: string; objectFit: "cover" | "contain" };
 
 // Titles are the podcast names. "contain" letterboxes non-vertical videos over a blurred copy of themselves.
 const audiograms: Audiogram[] = [
-  { title: "GOATs Only", src: "/videos/2 GOATS ONLY Audiogram.mp4", objectFit: "cover" },
-  { title: "Million Dollar Relationship Podcast", src: "/videos/MDR 391 - Jamie Dykstra Audiogram.mp4", objectFit: "cover" },
-  { title: "The Unity Rock Podcast", src: "/videos/TURP S2 E8 - Emily Ransone Audiogram.mp4", objectFit: "contain" },
-  { title: "IITY Podcast", src: "/videos/IITY Podcast Audiogram Introduction.mp4", objectFit: "contain" },
-  { title: "Promo Teaser", src: "/videos/Instagram Wave Productions Teaser.mp4", objectFit: "cover" },
-  { title: "The Unserious Podcast", src: "/videos/S2 E6 Snippet.mp4", objectFit: "cover" },
+  { title: "GOATs Only", src: "/videos/2 GOATS ONLY Audiogram.mp4", poster: "/images/posters/audiograms/goats-only.jpg", objectFit: "cover" },
+  { title: "Million Dollar Relationship Podcast", src: "/videos/MDR 391 - Jamie Dykstra Audiogram.mp4", poster: "/images/posters/audiograms/mdr-391.jpg", objectFit: "cover" },
+  { title: "The Unity Rock Podcast", src: "/videos/TURP S2 E8 - Emily Ransone Audiogram.mp4", poster: "/images/posters/audiograms/turp-s2e8.jpg", objectFit: "contain" },
+  { title: "IITY Podcast", src: "/videos/IITY Podcast Audiogram Introduction.mp4", poster: "/images/posters/audiograms/iity.jpg", objectFit: "contain" },
+  { title: "Promo Teaser", src: "/videos/Instagram Wave Productions Teaser.mp4", poster: "/images/posters/audiograms/wave-teaser.jpg", objectFit: "cover" },
+  { title: "The Unserious Podcast", src: "/videos/S2 E6 Snippet.mp4", poster: "/images/posters/audiograms/s2e6-snippet.jpg", objectFit: "cover" },
 ];
 
 function PlayIcon() {
@@ -35,6 +35,7 @@ function PauseIcon() {
 
 function PhoneFrame({
   videoSrc,
+  poster,
   objectFit = "cover",
   objectPosition = "center",
   isPlaying,
@@ -43,6 +44,7 @@ function PhoneFrame({
   onPause,
 }: {
   videoSrc: string;
+  poster: string;
   objectFit?: string;
   objectPosition?: string;
   isPlaying: boolean;
@@ -78,19 +80,21 @@ function PhoneFrame({
           <video
             ref={bgVideoRef}
             src={videoSrc}
+            poster={poster}
             loop
             playsInline
             muted
-            preload="metadata"
+            preload="none"
             className="absolute inset-0 w-full h-full object-cover scale-110 blur-lg"
           />
         )}
         <video
           ref={videoRef}
           src={videoSrc}
+          poster={poster}
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           onPause={onPause}
           className="absolute inset-0 w-full h-full"
           style={{ objectFit: objectFit as "cover" | "contain", objectPosition }}
@@ -242,6 +246,7 @@ export default function FeaturedAudiograms({ index }: { index: number }) {
                 <div className="relative">
                   <PhoneFrame
                     videoSrc={item.src}
+                    poster={item.poster}
                     objectFit={item.objectFit}
                     isPlaying={playingIndex === i}
                     onToggle={() => togglePlay(i)}
